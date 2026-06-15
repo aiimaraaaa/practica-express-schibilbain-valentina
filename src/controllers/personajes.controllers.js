@@ -48,3 +48,16 @@ export const modificarPersonaje = (req, res) => {
   personajes[index] = { ...personajes[index], ...body };
   res.status(200).json(personajes[index]);
 };
+
+export const eliminarPersonaje = (req, res) => {
+  const id = Number(req.params.id);
+  if (Number.isNaN(id)) {
+    return res.status(400).json({ mensaje: "El ID debe ser un número válido" });
+  }
+  const index = personajes.findIndex((p) => p.id === id);
+  if (index === -1) {
+    return res.status(404).json({ mensaje: "Personaje no encontrado" });
+  }
+  personajes.splice(index, 1);
+  res.status(200).json({ mensaje: "Personaje eliminado correctamente" });
+};
