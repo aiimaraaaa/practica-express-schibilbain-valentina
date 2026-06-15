@@ -1,13 +1,12 @@
 import express from "express";
-
-import { personajes } from "./src/data/personajes.js";
+import { personajesRoutes } from "./src/routes/personajes.routes.js";
 
 const app = express();
+const PORT = 3000;
 
 app.use(express.json());
+app.use("/api/personajes", personajesRoutes);
 
-app.use("/api", personajeRouter);
-
-app.listen(3003, () => {
-    console.log("Servidor corriendo en el puerto 3003");
+app.listen(PORT, () => {
+  console.log(`Servidor corriendo en http://localhost:${PORT}`);
 });
